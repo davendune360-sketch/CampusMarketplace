@@ -144,9 +144,9 @@ MPESA_CALLBACK_URL = os.getenv('MPESA_CALLBACK_URL')
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://*.vercel.app",
+    "https://campus-marketplace-one-ruby.vercel.app", # <-- Your exact Vercel URL
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.vercel.app",
+    "https://campus-marketplace-one-ruby.vercel.app", # <-- Your exact Vercel URL
 ]
