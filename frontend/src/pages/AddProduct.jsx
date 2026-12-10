@@ -3,7 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import api from '../api';
 
 export default function AddProduct() {
-  const [formData, setFormData] = useState({ name: '', description: '', price: '', is_available: true });
+  const [formData, setFormData] = useState({ 
+    name: '', 
+    description: '', 
+    price: '', 
+    image: '' 
+  });
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -12,24 +17,23 @@ export default function AddProduct() {
       await api.post('products/', formData);
       alert("Product added successfully!");
       navigate('/');
-       } catch (err) {
-      // Print the exact Django error
-      if (err.response && err.response.data) {
-        alert("Error: " + JSON.stringify(err.response.data));
-      } else {
-        alert("Network Error: " + err.message);
-      }
+    } catch (err) {
+      alert("Failed: " + JSON.stringify(err.response?.data || err.message));
     }
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2>Add a New Product</h2>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <input type="text" placeholder="Product Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
-        <textarea placeholder="Description" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} required />
-        <input type="number" placeholder="Price (KES)" value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} required />
-        <button type="submit">Add Product</button>
+    <div style={{ maxWidth: '500px', margin: '40px auto', backgroundColor: 'white', padding: '30px', borderRadius: '10px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+      <h2 style={{ color: '#212529', marginTop: 0 }}>Add a New Product</h2>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+        <input type="text" placeholder="Product Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+        <textarea placeholder="Description" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc', minHeight: '80px' }} />
+        <input type="number" placeholder="Price (KES)" value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+        <input type="url" placeholder="Image URL (e.g., https://example.com/laptop.jpg)" value={formData.image} onChange={e => setFormData({...formData, image: e.target.value})} style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+        
+        <button type="submit" style={{ padding: '12px', backgroundColor: '#0D6EFD', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '16px' }}>
+          Add Product
+        </button>
       </form>
     </div>
   );
