@@ -37,8 +37,9 @@ class User(AbstractUser):
     email = models.EmailField(unique=True)
 
     student_registration_number = models.CharField(
-        max_length=50,
-        unique=True
+        max_length=20, 
+        blank=True, 
+        null=True
     )
 
     phone_number = models.CharField(

@@ -17,3 +17,4 @@ class IsSellerOrReadOnly(permissions.BasePermission):
             and request.user.is_authenticated
             and obj.seller == request.user
         )
+
