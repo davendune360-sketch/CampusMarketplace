@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import api from '../api';
 import { AuthContext } from '../AuthContext';
+import toast from 'react-hot-toast';
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
@@ -13,14 +14,13 @@ export default function ProductList() {
   }, []);
 
   const addToCart = async (productId) => {
-    if (!user) return alert("Please login first");
+    if (!user) return toast.error("Please login first");
+    
     try {
       await api.post('cart/add/', { product_id: productId, quantity: 1 });
-      alert("Added to cart!");
-        } catch (err) {
-      // Show exactly what Django rejected
-      const errorMsg = err.response?.data ? JSON.stringify(err.response.data) : err.message;
-      alert("Failed: " + errorMsg);
+      toast.success("Added to cart!");
+    } catch (err) {
+      toast.error("Failed to add to cart");
     }
   };
 
@@ -50,7 +50,14 @@ export default function ProductList() {
 
             {/* Details Section */}
             <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#212529', fontSize: '18px' }}>{product.name}</h3>
+              <h3 style={{ margin: '0 0 5px 0', color: '#212529', fontSize: '18px' }}>{product.name}</h3>
+              
+              {/* NEW: Seller Info Section */}
+              <p style={{ fontSize: '12px', color: '#6c757d', marginBottom: '10px', marginTop: 0 }}>
+                Sold by: <strong>{product.seller_name || 'Verified Seller'}</strong>
+                {product.seller_phone && ` | Contact: ${product.seller_phone}`}
+              </p>
+
               <p style={{ color: '#6c757d', fontSize: '14px', flex: 1, marginBottom: '15px' }}>{product.description}</p>
               <p style={{ fontWeight: '700', fontSize: '20px', color: '#212529', margin: '0 0 15px 0' }}>KES {product.price}</p>
               

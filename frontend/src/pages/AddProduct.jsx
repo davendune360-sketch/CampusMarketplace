@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
+import toast from 'react-hot-toast';
 
 export default function AddProduct() {
   const [formData, setFormData] = useState({ 
@@ -11,14 +12,15 @@ export default function AddProduct() {
   });
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await api.post('products/', formData);
-      alert("Product added successfully!");
+      toast.success("Product added successfully!"); // Replaced alert
       navigate('/');
     } catch (err) {
-      alert("Failed: " + JSON.stringify(err.response?.data || err.message));
+      const errorMsg = err.response?.data ? JSON.stringify(err.response.data) : err.message;
+      toast.error("Failed: " + errorMsg); // Replaced alert
     }
   };
 

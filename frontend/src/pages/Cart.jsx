@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
+import toast from 'react-hot-toast';
 
 export default function Cart() {
   const [cart, setCart] = useState(null);
@@ -14,34 +15,24 @@ export default function Cart() {
       .finally(() => setLoading(false));
   }, []);
 
-      const checkout = async () => {
+    const checkout = async () => {
     try {
-      // 1. Create the order (FIXED URL HERE)
-      console.log("Creating order...");
-      const orderRes = await api.post('orders/checkout/'); 
+      const orderRes = await api.post('orders/checkout/');
       const orderId = orderRes.data.id;
-      console.log("Order created:", orderId);
 
-      // 2. Prompt for phone number
       const phone = prompt("Enter M-Pesa phone number (e.g., 254708374149):", "254708374149");
       if (!phone) return;
 
-      // 3. Initiate STK Push
-      console.log("Initiating M-Pesa for order:", orderId);
-      const payRes = await api.post('payments/initiate/', { order_id: orderId, phone_number: phone });
-      console.log("Payment initiated:", payRes.data);
+      await api.post('payments/initiate/', { order_id: orderId, phone_number: phone });
       
-      alert("STK Push sent! Check your phone.");
+      toast.success("STK Push sent! Check your phone."); // Replaced alert
       navigate('/orders');
     } catch (err) {
-      console.error("Checkout error details:", err.response?.data || err.message);
-      const errorDetails = err.response?.data 
-        ? JSON.stringify(err.response.data) 
-        : err.message;
-      alert("Checkout failed: " + errorDetails);
+      const errorMsg = err.response?.data ? JSON.stringify(err.response.data) : err.message;
+      toast.error("Checkout failed: " + errorMsg); // Replaced alert
     }
   };
-
+  
   if (loading) return <p>Loading cart...</p>;
   if (!cart || !cart.items || cart.items.length === 0) return <p>Your cart is empty.</p>;
 
