@@ -5,7 +5,7 @@
   line-height: 1.5;
   font-weight: 400;
   color: #212529;
-  background-color: #F8F9FA; /* Light grey background */
+  background-color: #F8F9FA;
 }
 
 body {
@@ -13,65 +13,105 @@ body {
   min-height: 100vh;
 }
 
-a {
+/* --- NAVBAR STYLES --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  height: 70px;
+  background-color: #1E293B;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
   text-decoration: none;
-  color: inherit;
+  margin-right: 40px;
+  letter-spacing: -0.5px;
 }
 
-button {
-  font-family: inherit;
+.nav-brand span {
+  color: #10B981; /* M-Pesa Green accent */
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-  /* Make navbar wrap and center on small screens */
-  nav {
-    flex-wrap: wrap;
-    justify-content: center !important;
-    padding: 15px 10px !important;
-    gap: 10px !important;
-  }
-  
-  nav div {
-    margin-left: 0 !important;
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Reduce padding on main containers */
-  div[style*="max-width: 1200px"],
-  div[style*="max-width: 1000px"] {
-    padding: 15px 10px !important;
-  }
+.nav-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
-/* Navbar Link Styling */
 .nav-link {
-  color: #cbd5e1 !important;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
   padding: 8px 16px;
   border-radius: 6px;
-  font-weight: 500;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease;
 }
 
 .nav-link:hover {
-  background-color: #334155; /* Lighter navy box on hover */
-  color: #ffffff !important;
+  color: #ffffff;
+  background-color: #334155;
 }
 
-/* Logout Button Styling */
+.nav-user-section {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-user-email {
+  font-size: 14px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
 .nav-btn-logout {
   padding: 8px 16px;
   background-color: transparent;
   color: #ef4444;
   border: 1px solid #ef4444;
   border-radius: 6px;
-  cursor: pointer;
   font-weight: 600;
-  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .nav-btn-logout:hover {
   background-color: #ef4444;
   color: white;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 15px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-brand {
+    margin-right: 0;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-user-section {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+  }
 }
