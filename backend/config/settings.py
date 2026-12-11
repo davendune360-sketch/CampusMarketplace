@@ -150,3 +150,6 @@ CORS_ALLOWED_ORIGINS = [
 CSRF_TRUSTED_ORIGINS = [
     "https://campus-marketplace-one-ruby.vercel.app", # <-- Your exact Vercel URL
 ]
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+]
