@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
+    username = models.CharField(max_length=150, blank=True, null=True)
+    
     # Existing fields (keep your email, role, student_registration_number here)
     email = models.EmailField(unique=True)
     role = models.CharField(max_length=20, default='buyer')
