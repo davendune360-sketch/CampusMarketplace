@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
 import toast from 'react-hot-toast';
+import { AuthContext } from '../AuthContext'; // Import AuthContext
 
 export default function AddProduct() {
   const [formData, setFormData] = useState({ 
@@ -10,17 +11,24 @@ export default function AddProduct() {
     price: '', 
     image: '' 
   });
+  const { user } = useContext(AuthContext); // Get the logged-in user
   const navigate = useNavigate();
 
-   const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await api.post('products/', formData);
-      toast.success("Product added successfully!"); // Replaced alert
+      // Attach the seller ID to the data we send to Django
+      const payload = {
+        ...formData,
+        seller: user.id 
+      };
+
+      await api.post('products/', payload);
+      toast.success("Product added successfully!");
       navigate('/');
     } catch (err) {
       const errorMsg = err.response?.data ? JSON.stringify(err.response.data) : err.message;
-      toast.error("Failed: " + errorMsg); // Replaced alert
+      toast.error("Failed: " + errorMsg);
     }
   };
 
