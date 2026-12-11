@@ -10,35 +10,10 @@ class CategorySerializer(serializers.ModelSerializer):
 
 
 class ProductSerializer(serializers.ModelSerializer):
-    seller_email = serializers.EmailField(
-        source='seller.email',
-        read_only=True
-    )
-    category_name = serializers.CharField(
-        source='category.name',
-        read_only=True
-    )
-
+    seller_email = serializers.ReadOnlyField(source='seller.email')
+    seller_name = serializers.ReadOnlyField(source='seller.display_name')
+    seller_phone = serializers.ReadOnlyField(source='seller.contact_phone')
+    
     class Meta:
         model = Product
-        fields = [
-            'id',
-            'seller',
-            'seller_email',
-            'category',
-            'category_name',
-            'name',
-            'description',
-            'price',
-            'image',
-            'is_available',
-            'created_at',
-            'updated_at',
-        ]
-        read_only_fields = [
-            'id',
-            'seller',
-            'seller_email',
-            'created_at',
-            'updated_at',
-        ]
+        fields = '__all__' # Or list all your fields + 'seller_name', 'seller_phone'

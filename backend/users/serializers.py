@@ -1,50 +1,24 @@
-
-
 from rest_framework import serializers
-from django.contrib.auth import get_user_model
-
-
-User = get_user_model()
-
+from .models import User
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(
-        write_only=True,
-        min_length=8
-    )
-
+    password = serializers.CharField(write_only=True)
+    
     class Meta:
         model = User
-        fields = [
-            'id',
-            'first_name',
-            'last_name',
-            'email',
-            'student_registration_number',
-            'phone_number',
-            'password',
-        ]
-
+        fields = ('email', 'password', 'role', 'display_name', 'contact_phone')
+        
     def create(self, validated_data):
-        password = validated_data.pop('password')
-
-        user = User(**validated_data)
-        user.set_password(password)
-        user.save()
-
+        user = User.objects.create_user(
+            email=validated_data['email'],
+            password=validated_data['password'],
+            role=validated_data.get('role', 'buyer'),
+            display_name=validated_data.get('display_name', ''),
+            contact_phone=validated_data.get('contact_phone', '')
+        )
         return user
-
 
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = [
-            'id',
-            'first_name',
-            'last_name',
-            'email',
-            'student_registration_number',
-            'phone_number',
-            'is_seller',
-        ]
-        read_only_fields = fields
+        fields = ('id', 'email', 'role', 'display_name', 'contact_phone', 'profile_picture')
