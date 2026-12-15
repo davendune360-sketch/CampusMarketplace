@@ -1,59 +1,62 @@
-import { useState, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
 import toast from 'react-hot-toast';
-import { AuthContext } from '../AuthContext'; // Import AuthContext
+import { AuthContext } from '../AuthContext';
 
 export default function AddProduct() {
-  const [formData, setFormData] = useState({ 
-    name: '', 
-    description: '', 
-    price: '', 
-    image: '' 
+  const [formData, setFormData] = useState({
+    name: '', description: '', price: '', image: '', category: ''
   });
-  const { user } = useContext(AuthContext); // Get the logged-in user
+  const [categories, setCategories] = useState([]);
+  const { user } = useContext(AuthContext);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    api.get('products/categories/')
+      .then(res => setCategories(res.data))
+      .catch(err => console.error(err));
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // Attach the seller ID to the data we send to Django
-      const payload = {
-        ...formData,
-        seller: user.id 
-      };
-
-      await api.post('products/', payload);
-      toast.success("Product added successfully!");
+      await api.post('products/', { ...formData, seller: user.id });
+      toast.success('Product added successfully!');
       navigate('/');
     } catch (err) {
-     const data = err.response?.data;
-let message = 'Could not add product. Please check the form and try again.';
-if (data) {
-  if (typeof data === 'string') message = data;
-  else if (data.detail) message = data.detail;
-  else {
-    // Django field errors look like {"field": ["msg"]}
-    const firstField = Object.keys(data)[0];
-    const firstVal = data[firstField];
-    const text = Array.isArray(firstVal) ? firstVal[0] : firstVal;
-    message = text || message;
-  }
-}
-toast(message, { icon: '⚠️' });
+      const data = err.response?.data;
+      toast(data ? JSON.stringify(data) : 'Failed to add product', { icon: '⚠️' });
     }
   };
 
   return (
-    <div style={{ maxWidth: '500px', margin: '40px auto', backgroundColor: 'white', padding: '30px', borderRadius: '10px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
-      <h2 style={{ color: '#212529', marginTop: 0 }}>Add a New Product</h2>
+    <div style={{ maxWidth: '500px', margin: '40px auto', backgroundColor: 'white', padding: '30px', borderRadius: '10px' }}>
+      <h2>Add a New Product</h2>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-        <input type="text" placeholder="Product Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
-        <textarea placeholder="Description" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc', minHeight: '80px' }} />
-        <input type="number" placeholder="Price (KES)" value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
-        <input type="url" placeholder="Image URL (e.g., https://example.com/laptop.jpg)" value={formData.image} onChange={e => setFormData({...formData, image: e.target.value})} style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
-        
-        <button type="submit" style={{ padding: '12px', backgroundColor: '#0D6EFD', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '16px' }}>
+        <input placeholder="Product Name" value={formData.name}
+          onChange={e => setFormData({...formData, name: e.target.value})} required
+          style={{ padding: 10, borderRadius: 5, border: '1px solid #ccc' }} />
+        <textarea placeholder="Description" value={formData.description}
+          onChange={e => setFormData({...formData, description: e.target.value})} required
+          style={{ padding: 10, borderRadius: 5, border: '1px solid #ccc' }} />
+        <input type="number" placeholder="Price (KES)" value={formData.price}
+          onChange={e => setFormData({...formData, price: e.target.value})} required
+          style={{ padding: 10, borderRadius: 5, border: '1px solid #ccc' }} />
+        <input type="url" placeholder="Image URL" value={formData.image}
+          onChange={e => setFormData({...formData, image: e.target.value})}
+          style={{ padding: 10, borderRadius: 5, border: '1px solid #ccc' }} />
+
+        <select value={formData.category}
+          onChange={e => setFormData({...formData, category: e.target.value})} required
+          style={{ padding: 10, borderRadius: 5, border: '1px solid #ccc' }}>
+          <option value="">Select Category</option>
+          {categories.map(c => (
+            <option key={c.id} value={c.id}>{c.name}</option>
+          ))}
+        </select>
+
+        <button type="submit" style={{ padding: 12, backgroundColor: '#0D6EFD', color: 'white', border: 'none', borderRadius: 6, fontWeight: 'bold' }}>
           Add Product
         </button>
       </form>

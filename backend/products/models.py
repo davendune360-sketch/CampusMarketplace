@@ -18,11 +18,11 @@ class Product(models.Model):
     )
 
     category = models.ForeignKey(
-        Category,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='products'
+    Category,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='products'
     )
 
     name = models.CharField(max_length=200)

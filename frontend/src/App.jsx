@@ -9,6 +9,8 @@ import Cart from './pages/Cart';
 import MyOrders from './pages/MyOrders';
 import AddProduct from './pages/AddProduct';
 import SellerDashboard from './pages/SellerDashboard';
+import SellerSales from './pages/SellerSales';
+
 
 function App() {
   const { user, logout } = useContext(AuthContext);
@@ -87,7 +89,9 @@ function App() {
                   <Link to="/orders" className="mobile-link" onClick={closeMenu}>My Orders</Link>
                   <Link to="/add-product" className="mobile-link" onClick={closeMenu}>Add Product</Link>
                   <Link to="/dashboard" className="mobile-link" onClick={closeMenu}>Dashboard</Link>
+                  <Link to="/sales" className="nav-link">Sales</Link>
                   <div className="mobile-user-info">{user.email}</div>
+                  <Link to="/sales" className="nav-link">Sales</Link>
                   <button
                     onClick={() => { logout(); closeMenu(); }}
                     className="mobile-logout-btn"
@@ -115,6 +119,7 @@ function App() {
           <Route path="/orders" element={<MyOrders />} />
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/dashboard" element={<SellerDashboard />} />
+          <Route path="/sales" element={<SellerSales />} />
         </Routes>
       </div>
     </Router>
