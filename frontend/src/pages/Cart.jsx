@@ -24,7 +24,7 @@ export default function Cart() {
 
   const confirmCheckout = async () => {
     if (!phone || phone.length < 10) {
-      toast.error('Enter a valid phone number.');
+      toast('Enter a valid phone number.', { icon: '⚠️' });
       return;
     }
     setSubmitting(true);
@@ -38,8 +38,13 @@ export default function Cart() {
       setShowPhoneModal(false);
       navigate('/orders');
     } catch (err) {
-      const errorMsg = err.response?.data ? JSON.stringify(err.response.data) : err.message;
-      toast.error('Checkout failed: ' + errorMsg);
+      const data = err.response?.data;
+      const message =
+        (data && (data.error || data.detail || data.message)) ||
+        (typeof data === 'string' ? data : null) ||
+        'Unable to complete checkout. Please try again.';
+
+      toast(message, { icon: '⚠️' });
     } finally {
       setSubmitting(false);
     }
