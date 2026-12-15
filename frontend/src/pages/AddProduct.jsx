@@ -27,8 +27,20 @@ export default function AddProduct() {
       toast.success("Product added successfully!");
       navigate('/');
     } catch (err) {
-      const errorMsg = err.response?.data ? JSON.stringify(err.response.data) : err.message;
-      toast.error("Failed: " + errorMsg);
+     const data = err.response?.data;
+let message = 'Could not add product. Please check the form and try again.';
+if (data) {
+  if (typeof data === 'string') message = data;
+  else if (data.detail) message = data.detail;
+  else {
+    // Django field errors look like {"field": ["msg"]}
+    const firstField = Object.keys(data)[0];
+    const firstVal = data[firstField];
+    const text = Array.isArray(firstVal) ? firstVal[0] : firstVal;
+    message = text || message;
+  }
+}
+toast(message, { icon: '⚠️' });
     }
   };
 
