@@ -1,8 +1,7 @@
-import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
-import { useContext } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { useContext, useState, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
 
-// Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ProductList from './pages/ProductList';
@@ -13,14 +12,43 @@ import SellerDashboard from './pages/SellerDashboard';
 
 function App() {
   const { user, logout } = useContext(AuthContext);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  useEffect(() => {
+    // Only run on small screens (phone / tablet)
+    const isMobileOrTablet = () => window.innerWidth <= 1024;
+
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      if (!isMobileOrTablet()) {
+        setIsCollapsed(false);
+        return;
+      }
+
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY && currentY > 50) {
+        // Scrolling DOWN → collapse
+        setIsCollapsed(true);
+      } else if (currentY < lastScrollY) {
+        // Scrolling UP → expand
+        setIsCollapsed(false);
+      }
+      lastScrollY = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <Router>
-      <nav className="navbar">
+      <nav className={`navbar ${isCollapsed ? 'navbar-collapsed' : ''}`}>
         <Link to="/" className="nav-brand">
           Campus<span>Market</span>
         </Link>
-        
+
+        {/* Everything below the logo hides when collapsed on mobile */}
         <div className="nav-links">
           <Link to="/" className="nav-link">Home</Link>
           {user && (
