@@ -18,7 +18,7 @@ function App() {
     const isMobileOrTablet = () => window.innerWidth <= 1024;
     let lastScrollY = window.scrollY;
     let ticking = false;
-    const threshold = 60; // pixels before toggling
+    const threshold = 100; // pixels before toggling
 
     const update = () => {
       if (!isMobileOrTablet()) {
