@@ -1,8 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { useContext, useState } from 'react';
+import { useContext, useState, useRef, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
 
-// Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ProductList from './pages/ProductList';
@@ -14,6 +13,21 @@ import SellerDashboard from './pages/SellerDashboard';
 function App() {
   const { user, logout } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -24,8 +38,7 @@ function App() {
           Campus<span>Market</span>
         </Link>
 
-        {/* Desktop Links */}
-        <div className="nav-links desktop-only">
+        <div className="nav-links">
           <Link to="/" className="nav-link">Home</Link>
           {user && (
             <>
@@ -37,8 +50,7 @@ function App() {
           )}
         </div>
 
-        {/* Desktop User Section */}
-        <div className="nav-user-section desktop-only">
+        <div className="nav-user-section">
           {user ? (
             <>
               <span className="nav-user-email">{user.email}</span>
@@ -52,43 +64,46 @@ function App() {
           )}
         </div>
 
-        {/* Mobile Hamburger Button (3 lines) */}
-        <button
-          className="hamburger-btn"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className={`hamburger-line ${menuOpen ? 'open' : ''}`}></span>
-          <span className={`hamburger-line ${menuOpen ? 'open' : ''}`}></span>
-          <span className={`hamburger-line ${menuOpen ? 'open' : ''}`}></span>
-        </button>
+        <div className="menu-container" ref={menuRef}>
+          <button
+            className="hamburger-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuOpen(!menuOpen);
+            }}
+            aria-label="Toggle menu"
+          >
+            <span className="hamburger-line"></span>
+            <span className="hamburger-line"></span>
+            <span className="hamburger-line"></span>
+          </button>
 
-        {/* Mobile Dropdown Menu */}
-        {menuOpen && (
-          <div className="mobile-menu">
-            <Link to="/" className="mobile-link" onClick={closeMenu}>Home</Link>
-            {user ? (
-              <>
-                <Link to="/cart" className="mobile-link" onClick={closeMenu}>Cart</Link>
-                <Link to="/orders" className="mobile-link" onClick={closeMenu}>My Orders</Link>
-                <Link to="/add-product" className="mobile-link" onClick={closeMenu}>Add Product</Link>
-                <Link to="/dashboard" className="mobile-link" onClick={closeMenu}>Dashboard</Link>
-                <div className="mobile-user-info">{user.email}</div>
-                <button
-                  onClick={() => { logout(); closeMenu(); }}
-                  className="mobile-logout-btn"
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className="mobile-link" onClick={closeMenu}>Login</Link>
-                <Link to="/register" className="mobile-link mobile-register-btn" onClick={closeMenu}>Register</Link>
-              </>
-            )}
-          </div>
-        )}
+          {menuOpen && (
+            <div className="mobile-menu">
+              <Link to="/" className="mobile-link" onClick={closeMenu}>Home</Link>
+              {user ? (
+                <>
+                  <Link to="/cart" className="mobile-link" onClick={closeMenu}>Cart</Link>
+                  <Link to="/orders" className="mobile-link" onClick={closeMenu}>My Orders</Link>
+                  <Link to="/add-product" className="mobile-link" onClick={closeMenu}>Add Product</Link>
+                  <Link to="/dashboard" className="mobile-link" onClick={closeMenu}>Dashboard</Link>
+                  <div className="mobile-user-info">{user.email}</div>
+                  <button
+                    onClick={() => { logout(); closeMenu(); }}
+                    className="mobile-logout-btn"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" className="mobile-link" onClick={closeMenu}>Login</Link>
+                  <Link to="/register" className="mobile-link mobile-register-btn" onClick={closeMenu}>Register</Link>
+                </>
+              )}
+            </div>
+          )}
+        </div>
       </nav>
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '30px 20px' }}>

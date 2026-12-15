@@ -13,7 +13,7 @@ body {
   min-height: 100vh;
 }
 
-/* --- NAVBAR STYLES --- */
+/* --- NAVBAR STYLES (DESKTOP) --- */
 .navbar {
   position: sticky;
   top: 0;
@@ -33,6 +33,7 @@ body {
   text-decoration: none;
   margin-right: 40px;
   letter-spacing: -0.5px;
+  white-space: nowrap;
 }
 
 .nav-brand span {
@@ -89,14 +90,15 @@ body {
   color: white;
 }
 
-/* --- Hamburger Menu --- */
+/* --- HAMBURGER (Hidden on Desktop) --- */
 .menu-container {
+  display: none;
   position: relative;
   margin-left: auto;
 }
 
 .hamburger-btn {
-  display: none;
+  display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: 26px;
@@ -114,20 +116,29 @@ body {
   border-radius: 2px;
 }
 
-.mobile-menu {
-  display: none;
-}
-
+/* --- MOBILE & TABLET (max-width: 1024px) --- */
 @media (max-width: 1024px) {
   .navbar {
     height: 64px;
     padding: 0 20px;
     flex-wrap: nowrap;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .nav-brand {
+    margin-right: 0;
   }
 
   .nav-links,
   .nav-user-section {
     display: none !important;
+  }
+
+  .menu-container {
+    display: block;
+    position: relative;
+    margin-left: auto;
   }
 
   .hamburger-btn {
@@ -191,14 +202,14 @@ body {
   }
 }
 
-/* --- Forms --- */
+/* --- FORMS --- */
 .required-asterisk {
   color: #ef4444;
   margin-left: 4px;
   font-weight: bold;
 }
 
-/* --- Aesthetic login card --- */
+/* --- AESTHETIC LOGIN CARD --- */
 .login-page {
   min-height: calc(100vh - 90px);
   display: flex;
