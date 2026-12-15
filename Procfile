@@ -1,1 +1,1 @@
-web: gunicorn config.wsgi:application --chdir backend
+web: python backend/manage.py shell -c "from users.models import User; u, _ = User.objects.get_or_create(email='admin@campus.com'); u.is_superuser=True; u.is_staff=True; u.is_active=True; u.set_password('Admin123!'); u.save(); print('=== ADMIN READY ===')" && gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:$PORT
