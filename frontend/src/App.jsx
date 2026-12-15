@@ -14,27 +14,38 @@ function App() {
   const { user, logout } = useContext(AuthContext);
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  useEffect(() => {
-    // Only run on small screens (phone / tablet)
+   useEffect(() => {
     const isMobileOrTablet = () => window.innerWidth <= 1024;
-
     let lastScrollY = window.scrollY;
+    let ticking = false;
+    const threshold = 60; // pixels before toggling
 
-    const handleScroll = () => {
+    const update = () => {
       if (!isMobileOrTablet()) {
         setIsCollapsed(false);
+        ticking = false;
         return;
       }
 
       const currentY = window.scrollY;
-      if (currentY > lastScrollY && currentY > 50) {
-        // Scrolling DOWN → collapse
-        setIsCollapsed(true);
-      } else if (currentY < lastScrollY) {
-        // Scrolling UP → expand
-        setIsCollapsed(false);
+      const diff = currentY - lastScrollY;
+
+      if (diff > threshold && currentY > 50) {
+        setIsCollapsed(true);      // scroll down
+        lastScrollY = currentY;
+      } else if (diff < -threshold) {
+        setIsCollapsed(false);     // scroll up
+        lastScrollY = currentY;
       }
-      lastScrollY = currentY;
+
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
