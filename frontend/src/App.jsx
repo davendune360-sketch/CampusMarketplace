@@ -1,7 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { useContext, useState, useEffect } from 'react';
+import { useContext, useState } from 'react';
 import { AuthContext } from './AuthContext';
 
+// Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ProductList from './pages/ProductList';
@@ -12,55 +13,19 @@ import SellerDashboard from './pages/SellerDashboard';
 
 function App() {
   const { user, logout } = useContext(AuthContext);
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-   useEffect(() => {
-    const isMobileOrTablet = () => window.innerWidth <= 1024;
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-    const threshold = 100; // pixels before toggling
-
-    const update = () => {
-      if (!isMobileOrTablet()) {
-        setIsCollapsed(false);
-        ticking = false;
-        return;
-      }
-
-      const currentY = window.scrollY;
-      const diff = currentY - lastScrollY;
-
-      if (diff > threshold && currentY > 50) {
-        setIsCollapsed(true);      // scroll down
-        lastScrollY = currentY;
-      } else if (diff < -threshold) {
-        setIsCollapsed(false);     // scroll up
-        lastScrollY = currentY;
-      }
-
-      ticking = false;
-    };
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <Router>
-      <nav className={`navbar ${isCollapsed ? 'navbar-collapsed' : ''}`}>
-        <Link to="/" className="nav-brand">
+      <nav className="navbar">
+        <Link to="/" className="nav-brand" onClick={closeMenu}>
           Campus<span>Market</span>
         </Link>
 
-        {/* Everything below the logo hides when collapsed on mobile */}
-        <div className="nav-links">
+        {/* Desktop Links */}
+        <div className="nav-links desktop-only">
           <Link to="/" className="nav-link">Home</Link>
           {user && (
             <>
@@ -72,7 +37,8 @@ function App() {
           )}
         </div>
 
-        <div className="nav-user-section">
+        {/* Desktop User Section */}
+        <div className="nav-user-section desktop-only">
           {user ? (
             <>
               <span className="nav-user-email">{user.email}</span>
@@ -85,6 +51,44 @@ function App() {
             </>
           )}
         </div>
+
+        {/* Mobile Hamburger Button (3 lines) */}
+        <button
+          className="hamburger-btn"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span className={`hamburger-line ${menuOpen ? 'open' : ''}`}></span>
+          <span className={`hamburger-line ${menuOpen ? 'open' : ''}`}></span>
+          <span className={`hamburger-line ${menuOpen ? 'open' : ''}`}></span>
+        </button>
+
+        {/* Mobile Dropdown Menu */}
+        {menuOpen && (
+          <div className="mobile-menu">
+            <Link to="/" className="mobile-link" onClick={closeMenu}>Home</Link>
+            {user ? (
+              <>
+                <Link to="/cart" className="mobile-link" onClick={closeMenu}>Cart</Link>
+                <Link to="/orders" className="mobile-link" onClick={closeMenu}>My Orders</Link>
+                <Link to="/add-product" className="mobile-link" onClick={closeMenu}>Add Product</Link>
+                <Link to="/dashboard" className="mobile-link" onClick={closeMenu}>Dashboard</Link>
+                <div className="mobile-user-info">{user.email}</div>
+                <button
+                  onClick={() => { logout(); closeMenu(); }}
+                  className="mobile-logout-btn"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="mobile-link" onClick={closeMenu}>Login</Link>
+                <Link to="/register" className="mobile-link mobile-register-btn" onClick={closeMenu}>Register</Link>
+              </>
+            )}
+          </div>
+        )}
       </nav>
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '30px 20px' }}>
