@@ -11,7 +11,6 @@ import AddProduct from './pages/AddProduct';
 import SellerDashboard from './pages/SellerDashboard';
 import SellerSales from './pages/SellerSales';
 
-
 function App() {
   const { user, logout } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,6 +47,7 @@ function App() {
               <Link to="/orders" className="nav-link">My Orders</Link>
               <Link to="/add-product" className="nav-link">Add Product</Link>
               <Link to="/dashboard" className="nav-link">Dashboard</Link>
+              <Link to="/sales" className="nav-link">Sales</Link>
             </>
           )}
         </div>
@@ -61,7 +61,13 @@ function App() {
           ) : (
             <>
               <Link to="/login" className="nav-link">Login</Link>
-              <Link to="/register" className="nav-link" style={{ backgroundColor: '#2563EB', color: 'white' }}>Register</Link>
+              <Link
+                to="/register"
+                className="nav-link"
+                style={{ backgroundColor: '#2563EB', color: 'white' }}
+              >
+                Register
+              </Link>
             </>
           )}
         </div>
@@ -89,11 +95,13 @@ function App() {
                   <Link to="/orders" className="mobile-link" onClick={closeMenu}>My Orders</Link>
                   <Link to="/add-product" className="mobile-link" onClick={closeMenu}>Add Product</Link>
                   <Link to="/dashboard" className="mobile-link" onClick={closeMenu}>Dashboard</Link>
-                  <Link to="/sales" className="nav-link">Sales</Link>
+                  <Link to="/sales" className="mobile-link" onClick={closeMenu}>Sales</Link>
                   <div className="mobile-user-info">{user.email}</div>
-                  <Link to="/sales" className="nav-link">Sales</Link>
                   <button
-                    onClick={() => { logout(); closeMenu(); }}
+                    onClick={() => {
+                      logout();
+                      closeMenu();
+                    }}
                     className="mobile-logout-btn"
                   >
                     Logout
@@ -102,7 +110,13 @@ function App() {
               ) : (
                 <>
                   <Link to="/login" className="mobile-link" onClick={closeMenu}>Login</Link>
-                  <Link to="/register" className="mobile-link mobile-register-btn" onClick={closeMenu}>Register</Link>
+                  <Link
+                    to="/register"
+                    className="mobile-link mobile-register-btn"
+                    onClick={closeMenu}
+                  >
+                    Register
+                  </Link>
                 </>
               )}
             </div>

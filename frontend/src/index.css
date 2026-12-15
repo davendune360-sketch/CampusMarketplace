@@ -202,6 +202,65 @@ body {
   }
 }
 
+/* --- SALES HISTORY TABLE (RESPONSIVE) --- */
+.sales-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.sales-title {
+  color: #212529;
+  margin-bottom: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  min-width: 680px; /* keeps columns readable and scrolls inside box on phone */
+}
+
+.sales-table thead tr {
+  background-color: #1E293B;
+  color: white;
+  text-align: left;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.sales-table tbody tr {
+  border-bottom: 1px solid #eef0f3;
+}
+
+.sales-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 600px) {
+  .sales-page {
+    padding: 20px 14px;
+  }
+
+  .sales-table th,
+  .sales-table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
 /* --- FORMS --- */
 .required-asterisk {
   color: #ef4444;
