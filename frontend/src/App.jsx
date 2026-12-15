@@ -10,6 +10,8 @@ import MyOrders from './pages/MyOrders';
 import AddProduct from './pages/AddProduct';
 import SellerDashboard from './pages/SellerDashboard';
 import SellerSales from './pages/SellerSales';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 function App() {
   const { user, logout } = useContext(AuthContext);
@@ -134,6 +136,8 @@ function App() {
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/dashboard" element={<SellerDashboard />} />
           <Route path="/sales" element={<SellerSales />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
         </Routes>
       </div>
     </Router>

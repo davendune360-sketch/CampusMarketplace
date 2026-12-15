@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../AuthContext';
 import toast from 'react-hot-toast';
 
@@ -54,6 +54,15 @@ export default function Login() {
             className="login-input"
           />
 
+          <div style={{ textAlign: 'right', marginTop: '4px' }}>
+            <Link
+              to="/forgot-password"
+              style={{ fontSize: '13px', color: '#2563EB', textDecoration: 'none' }}
+            >
+              Forgot password?
+            </Link>
+          </div>
+
           <button type="submit" className="login-button">
             Sign In
           </button>
@@ -61,7 +70,7 @@ export default function Login() {
 
         <p className="login-footer">
           Don't have an account?{' '}
-          <a href="/register" className="login-link">Register here</a>
+          <Link to="/register" className="login-link">Register here</Link>
         </p>
       </div>
     </div>
