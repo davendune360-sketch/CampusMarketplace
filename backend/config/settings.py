@@ -147,11 +147,13 @@ MPESA_CALLBACK_URL = os.getenv('MPESA_CALLBACK_URL')
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://campus-marketplace-one-ruby.vercel.app", # <-- Your exact Vercel URL
+    "https://campus-marketplace-one-ruby.vercel.app",
+    "https://campus-marketplace-team-ad80.vercel.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://campus-marketplace-one-ruby.vercel.app", # <-- Your exact Vercel URL
+    "https://campus-marketplace-one-ruby.vercel.app",
+    "https://campus-marketplace-team-ad80.vercel.app",
 ]
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
